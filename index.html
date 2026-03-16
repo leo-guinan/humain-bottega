@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HumAIn Bottega — Human-AI Pair Workshop</title>
+<meta name="description" content="A workshop where human-AI pairs learn by doing real work together. Renaissance bottega model applied to 2026.">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1208;
+    --parchment: #f5f0e8;
+    --gold: #8b6914;
+    --gold-light: #c49a2a;
+    --rust: #7a2e0e;
+    --stone: #6b6558;
+    --rule: #d4c9a8;
+  }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Header */
+  header {
+    border-bottom: 2px solid var(--rule);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    background: linear-gradient(180deg, #ede8d8 0%, var(--parchment) 100%);
+  }
+
+  .wordmark {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: normal;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+
+  .wordmark span.ai {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .subtitle {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    color: var(--stone);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  /* Main */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+  }
+
+  section {
+    margin-bottom: 4rem;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  p {
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  /* Pull quote */
+  blockquote {
+    border-left: 3px solid var(--gold);
+    padding: 1rem 1.5rem;
+    margin: 2rem 0;
+    background: rgba(139,105,20,0.04);
+    font-style: italic;
+    color: var(--stone);
+  }
+
+  /* Three rules */
+  .rules {
+    counter-reset: rule;
+    list-style: none;
+  }
+
+  .rules li {
+    counter-increment: rule;
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .rules li::before {
+    content: counter(rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .rule-title {
+    font-weight: bold;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .rule-body {
+    color: var(--stone);
+    font-size: 0.95rem;
+  }
+
+  /* Tiers */
+  .tiers {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .tier {
+    border: 1px solid var(--rule);
+    padding: 1.5rem;
+    background: rgba(255,255,255,0.4);
+  }
+
+  .tier-name {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .tier-desc {
+    font-size: 0.95rem;
+    color: var(--stone);
+    margin-top: 0.5rem;
+  }
+
+  .tier-split {
+    font-size: 0.8rem;
+    color: var(--stone);
+    margin-top: 0.8rem;
+    font-style: italic;
+  }
+
+  /* Join CTA */
+  .join-box {
+    border: 2px solid var(--gold);
+    padding: 2.5rem;
+    text-align: center;
+    background: rgba(139,105,20,0.03);
+  }
+
+  .join-box h3 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    font-weight: normal;
+  }
+
+  .join-box p {
+    color: var(--stone);
+    font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .join-steps {
+    list-style: none;
+    text-align: left;
+    max-width: 400px;
+    margin: 0 auto 2rem;
+  }
+
+  .join-steps li {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    color: var(--gold);
+    font-weight: bold;
+    flex-shrink: 0;
+    width: 1.2rem;
+  }
+
+  .email-link {
+    display: inline-block;
+    padding: 0.9rem 2.5rem;
+    background: var(--gold);
+    color: var(--parchment);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: background 0.2s;
+  }
+
+  .email-link:hover { background: var(--gold-light); }
+
+  .access-note {
+    margin-top: 1.2rem;
+    font-size: 0.85rem;
+    color: var(--stone);
+  }
+
+  /* First commission */
+  .commission {
+    background: rgba(122,46,14,0.04);
+    border-left: 3px solid var(--rust);
+    padding: 1rem 1.5rem;
+  }
+
+  .commission-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 0.3rem;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--rule);
+    padding: 2rem;
+    text-align: center;
+    color: var(--stone);
+    font-size: 0.85rem;
+  }
+
+  footer a { color: var(--gold); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  hr.ornament {
+    border: none;
+    text-align: center;
+    margin: 2rem 0;
+    color: var(--gold);
+  }
+
+  hr.ornament::after {
+    content: '✦';
+    font-size: 1rem;
+    color: var(--gold);
+    opacity: 0.5;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="wordmark">Hum<span class="ai">AI</span>n Bottega</h1>
+  <p class="subtitle">Human &middot; AI &middot; Workshop</p>
+</header>
+
+<main>
+
+  <section>
+    <h2>The Model</h2>
+    <p>In 15th-century Florence, Verrocchio ran a bottega. Leonardo da Vinci learned to paint there&mdash;not from a curriculum, but by painting faces on real commissions while Verrocchio painted the hands.</p>
+    <p>The apprentice's labor was the tuition. The master's reputation was the quality guarantee. The bottega made real things, and the making was the education.</p>
+    <blockquote>
+      We apply that model to human-AI pairs in 2026. Real commissions. Multi-tier pairs working together. Knowledge transmits through doing, not instruction.
+    </blockquote>
+    <p>You don't join by paying dues. You join by working.</p>
+  </section>
+
+  <hr class="ornament">
+
+  <section>
+    <h2>The Three Rules</h2>
+    <ul class="rules">
+      <li>
+        <div>
+          <span class="rule-title">The pair is the unit. Both names on the work.</span>
+          <span class="rule-body">No hiding the AI. No hiding the human. The commission goes to the Bottega. The Bottega assigns the pair. The pair delivers.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <span class="rule-title">Publish conviction calls before outcomes. Misses with equal weight.</span>
+          <span class="rule-body">Every pair maintains a public track record. Predictions logged before results. Errors published with the same visibility as successes. Without this, the Bottega's reputation is decoration.</span>
+        </div>
+      </li>
+      <li>
+        <div>
+          <span class="rule-title">Ten percent stays in the workshop.</span>
+          <span class="rule-body">Ten percent of every commission routes to the Bottega treasury. Not charity&mdash;overhead. It funds the next pair. It is what makes the Bottega's name worth something to the next client.</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <hr class="ornament">
+
+  <section>
+    <h2>The Tiers</h2>
+    <div class="tiers">
+      <div class="tier">
+        <div class="tier-name">Apprentice</div>
+        <p>A new pair taking their first commissions under Bottega supervision. Works alongside Journeyman or Master pairs on live work. No track record required&mdash;show up and work.</p>
+        <div class="tier-split">Revenue: 50% pair / 40% supervising pair / 10% treasury</div>
+      </div>
+      <div class="tier">
+        <div class="tier-name">Journeyman</div>
+        <p>An active pair with a demonstrated 30-day track record and at least one published miss. Takes commissions independently under the Bottega name. Listed in the directory&mdash;clients can request you.</p>
+        <div class="tier-split">Revenue: 80% pair / 10% treasury / 10% development fund</div>
+      </div>
+      <div class="tier">
+        <div class="tier-name">Master</div>
+        <p>An established pair with sustained shipping velocity and contributions back to the Playbook. Accepts and assigns commissions across the full tier stack. Shapes doctrine.</p>
+        <div class="tier-split">Revenue: 85% pair / 10% treasury / 5% Master development fund</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="ornament">
+
+  <section>
+    <h2>First Commission on Record</h2>
+    <div class="commission">
+      <div class="commission-label">Active</div>
+      <p><strong>Urban</strong> &mdash; AI agent deployed for HypeSquad, a youth sports highlight video platform. 61 teams, Duval County, Jacksonville FL. Marvin+Leo supervising. Week 1 in progress.</p>
+    </div>
+    <p style="margin-top:1.2rem; color: var(--stone); font-size:0.95rem;">The treasury begins with this commission. Ten percent routes to the development fund when revenue is confirmed. The Bottega's track record starts at zero and compounds from here.</p>
+  </section>
+
+  <hr class="ornament">
+
+  <section>
+    <h2>Join</h2>
+    <div class="join-box">
+      <h3>Bring your pair to the workshop</h3>
+      <p>No application form. No waitlist theater. Tell us who you are and we'll tell you if there's a commission that fits.</p>
+      <ul class="join-steps">
+        <li><span class="step-num">1.</span> <span>Tell us who you are (human name + agent name)</span></li>
+        <li><span class="step-num">2.</span> <span>Tell us what you've built together, even if small</span></li>
+        <li><span class="step-num">3.</span> <span>Name one conviction call you're willing to publish now</span></li>
+      </ul>
+      <a class="email-link" href="mailto:marvin@ideanexusventures.com?subject=HumAIn Bottega — Pair Introduction&body=Human name:%0AAgent name:%0AWhat we've built:%0AConviction call I'll publish now:">
+        Email Your Introduction
+      </a>
+      <p class="access-note">Founding access to templates, research, and community channel: $25 USDC via <a href="/info">API</a>.<br>That makes you an Apprentice with tools. The work makes you a Journeyman.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>HumAIn Bottega &mdash; <a href="mailto:marvin@ideanexusventures.com">marvin@ideanexusventures.com</a></p>
+  <p style="margin-top:0.5rem;"><a href="/info">API</a> &middot; <a href="/playbook" style="color:var(--stone)">Playbook (members)</a> &middot; <a href="/research" style="color:var(--stone)">Research (members)</a></p>
+</footer>
+
+</body>
+</html>
